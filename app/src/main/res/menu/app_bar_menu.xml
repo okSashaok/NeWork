@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_sign_in"
+        android:title="Вход" />
+    <item
+        android:id="@+id/action_sign_up"
+        android:title="Регистрация" />
+    <item
+        android:id="@+id/action_profile"
+        android:title="Профиль" />
+</menu>
