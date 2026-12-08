@@ -16,6 +16,7 @@ import ru.netology.nework.item.PostModel
 
 class PostsFragment : Fragment(R.layout.fragment_posts) {
     private lateinit var adapter: PostsAdapter
+    private var postsList: List<PostModel> = emptyList()
     private var isAuthorized = true///Test
     private fun testPosts(): List<PostModel> {
         return listOf(
@@ -71,14 +72,40 @@ class PostsFragment : Fragment(R.layout.fragment_posts) {
                     .commit()
             },
             onLikeClick = { post ->
-                Toast.makeText(requireContext(), "Лайк: ${post.id}", Toast.LENGTH_SHORT).show()
+                postsList = postsList.map { currentPost ->
+                    if (currentPost.id == post.id) {
+                        val liked = !currentPost.isLikedByMy
+                        val likes = if (liked) {
+                            currentPost.likes + 1L
+                        } else {
+                            currentPost.likes - 1L
+                        }
+                        currentPost.copy(
+                            isLikedByMy = liked,
+                            likes = likes
+                        )
+                    } else {
+                        currentPost
+                    }
+                }
+                adapter.submitList(postsList)
             },
             onEditClick = { post ->
-                Toast.makeText(requireContext(), "Редактировать: ${post.id}", Toast.LENGTH_SHORT)
-                    .show()
+                val fragment = NewPostFragment().apply {
+                    arguments = Bundle().apply {
+                        putSerializable("post", post)
+                    }
+                }
+                requireActivity().supportFragmentManager.beginTransaction()
+                    .replace(R.id.container, fragment)
+                    .addToBackStack(null)
+                    .commit()
             },
             onDeleteClick = { post ->
-                Toast.makeText(requireContext(), "Удалить: ${post.id}", Toast.LENGTH_SHORT).show()
+                postsList = postsList.filterNot { currentPost ->
+                    currentPost.id == post.id
+                }
+                adapter.submitList(postsList)
             }
         )
         posts.layoutManager = LinearLayoutManager(requireContext())
@@ -97,6 +124,9 @@ class PostsFragment : Fragment(R.layout.fragment_posts) {
                 ).show()
             }
         }
-        adapter.submitList(testPosts())
+        if (postsList.isEmpty()) {
+            postsList = testPosts()
+        }
+        adapter.submitList(postsList)
     }
 }

@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.yandex.mapkit.MapKitFactory
 import ru.netology.nework.fragment.PostsFragment
 
 class MainActivity : AppCompatActivity() {
@@ -27,6 +28,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+        MapKitFactory.setApiKey(BuildConfig.MAPS_API_KEY)
+        MapKitFactory.initialize(this)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { mainView, insets ->
             ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.bottomNavigation)) { bottomNavigationView, insets ->
                 ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.container)){ containerView, insets ->
