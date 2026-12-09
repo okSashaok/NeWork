@@ -30,7 +30,7 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/newLastWorkplace"
+                    android:id="@+id/newPostLastWorkplace"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textCapWords"
@@ -49,7 +49,7 @@
                 app:layout_constraintTop_toBottomOf="@id/tilLastWorkplace">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/newContent"
+                    android:id="@+id/newPostContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="top"
@@ -69,7 +69,7 @@
                 app:layout_constraintTop_toBottomOf="@id/tilPostContent">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/newLink"
+                    android:id="@+id/newPostLink"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textUri"
@@ -87,7 +87,7 @@
                 app:layout_constraintTop_toBottomOf="@id/tilPostLink">
 
                 <ImageView
-                    android:id="@+id/newAttachmentPreview"
+                    android:id="@+id/newPostAttachmentPreview"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="Предпросмотр вложения"
@@ -151,7 +151,7 @@
                 app:layout_constraintTop_toBottomOf="@id/newAttachment">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/newMentionedUsers"
+                    android:id="@+id/newPostMentionedUsers"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text"
@@ -170,7 +170,7 @@
                 tools:background="@android:drawable/ic_dialog_map">
 
                 <com.yandex.mapkit.mapview.MapView
-                    android:id="@+id/newMapView"
+                    android:id="@+id/newPostMapView"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     app:movable="true" />

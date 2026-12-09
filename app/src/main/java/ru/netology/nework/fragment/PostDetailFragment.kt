@@ -21,23 +21,23 @@ class PostDetailFragment : Fragment(R.layout.fragment_post_detail) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val post = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            arguments?.getSerializable("post", PostModel::class.java)
+            arguments?.getSerializable(PostModel::POST.get(), PostModel::class.java)
         } else {
             @Suppress("DEPRECATION")
-            arguments?.getSerializable("post") as? PostModel
+            arguments?.getSerializable(PostModel::POST.get()) as? PostModel
         }
         post ?: return
-        val authorAvatar = view.findViewById<ImageView>(R.id.detailAuthorAvatar)
-        val authorName = view.findViewById<TextView>(R.id.detailAuthorName)
-        val publishedTime = view.findViewById<TextView>(R.id.detailPublishedTime)
-        val lastWorkplace = view.findViewById<TextView>(R.id.detailLastWorkplace)
-        val content = view.findViewById<TextView>(R.id.detailContent)
-        val link = view.findViewById<TextView>(R.id.detailLink)
-        val attachment = view.findViewById<ImageView>(R.id.detailAttachment)
-        val like = view.findViewById<MaterialButton>(R.id.detailLike)
-        val mentionedUsers = view.findViewById<TextView>(R.id.mentionedUsers)
-        val mapContainer = view.findViewById<FrameLayout>(R.id.mapContainer)
-        val mapView = view.findViewById<MapView>(R.id.mapView)
+        val authorAvatar = view.findViewById<ImageView>(R.id.detailPostAuthorAvatar)
+        val authorName = view.findViewById<TextView>(R.id.detailPostAuthorName)
+        val publishedTime = view.findViewById<TextView>(R.id.detailPostPublishedTime)
+        val lastWorkplace = view.findViewById<TextView>(R.id.detailPostLastWorkplace)
+        val content = view.findViewById<TextView>(R.id.detailPostContent)
+        val link = view.findViewById<TextView>(R.id.detailPostLink)
+        val attachment = view.findViewById<ImageView>(R.id.detailPostAttachment)
+        val like = view.findViewById<MaterialButton>(R.id.detailPostLike)
+        val mentionedUsers = view.findViewById<TextView>(R.id.detailPostMentionedUsers)
+        val mapContainer = view.findViewById<FrameLayout>(R.id.detailPostMapContainer)
+        val mapView = view.findViewById<MapView>(R.id.detailPostMapView)
         authorAvatar.setImageURI(post.authorAvatar.toUri())
         authorName.text = post.authorName
         publishedTime.text = post.publicationTime
@@ -51,7 +51,7 @@ class PostDetailFragment : Fragment(R.layout.fragment_post_detail) {
         mentionedUsers.text = post.mentionedUsers.toString()
         mapContainer.isVisible = post.mapCoordinates != null
         mapController = YandexMapController(mapView, requireContext())
-        mapController?.showPoint(post)
+        mapController?.showPoint(post.mapCoordinates)
     }
 
     override fun onStart() {

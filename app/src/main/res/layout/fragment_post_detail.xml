@@ -12,7 +12,7 @@
         android:padding="16dp">
 
         <ImageView
-            android:id="@+id/detailAuthorAvatar"
+            android:id="@+id/detailPostAuthorAvatar"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:contentDescription="Аватар автора"
@@ -22,53 +22,53 @@
             tools:src="@android:drawable/sym_def_app_icon" />
 
         <TextView
-            android:id="@+id/detailAuthorName"
+            android:id="@+id/detailPostAuthorName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:textSize="16sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/detailAuthorAvatar"
-            app:layout_constraintTop_toTopOf="@id/detailAuthorAvatar"
+            app:layout_constraintStart_toEndOf="@id/detailPostAuthorAvatar"
+            app:layout_constraintTop_toTopOf="@id/detailPostAuthorAvatar"
             tools:text="Имя автора" />
 
         <TextView
-            android:id="@+id/detailPublishedTime"
+            android:id="@+id/detailPostPublishedTime"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="2dp"
             android:textSize="12sp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/detailAuthorAvatar"
-            app:layout_constraintTop_toBottomOf="@id/detailAuthorName"
+            app:layout_constraintStart_toEndOf="@id/detailPostAuthorAvatar"
+            app:layout_constraintTop_toBottomOf="@id/detailPostAuthorName"
             tools:text="03.12.2026 16:00" />
 
         <TextView
-            android:id="@+id/detailLastWorkplace"
+            android:id="@+id/detailPostLastWorkplace"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/detailAuthorAvatar"
+            app:layout_constraintTop_toBottomOf="@id/detailPostAuthorAvatar"
             tools:text="Место работы: ООО Пример" />
 
         <TextView
-            android:id="@+id/detailContent"
+            android:id="@+id/detailPostContent"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:textSize="15sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/detailLastWorkplace"
+            app:layout_constraintTop_toBottomOf="@id/detailPostLastWorkplace"
             tools:text="Полный текст поста" />
 
         <TextView
-            android:id="@+id/detailLink"
+            android:id="@+id/detailPostLink"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -77,12 +77,12 @@
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/detailContent"
+            app:layout_constraintTop_toBottomOf="@id/detailPostContent"
             tools:text="https://example.com"
             tools:visibility="visible" />
 
         <ImageView
-            android:id="@+id/detailAttachment"
+            android:id="@+id/detailPostAttachment"
             android:layout_width="0dp"
             android:layout_height="220dp"
             android:layout_marginTop="12dp"
@@ -91,19 +91,19 @@
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/detailLink"
+            app:layout_constraintTop_toBottomOf="@id/detailPostLink"
             tools:srcCompat="@tools:sample/backgrounds/scenic"
             tools:visibility="visible" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/detailLike"
+            android:id="@+id/detailPostLike"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             app:icon="@android:drawable/btn_star_big_off"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/detailAttachment"
+            app:layout_constraintTop_toBottomOf="@id/detailPostAttachment"
             tools:text="12" />
 
         <TextView
@@ -116,10 +116,10 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/detailLike" />
+            app:layout_constraintTop_toBottomOf="@id/detailPostLike" />
 
         <TextView
-            android:id="@+id/mentionedUsers"
+            android:id="@+id/detailPostMentionedUsers"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
@@ -129,19 +129,19 @@
             tools:text="@user1, @user2" />
 
         <FrameLayout
-            android:id="@+id/mapContainer"
+            android:id="@+id/detailPostMapContainer"
             android:layout_width="0dp"
             android:layout_height="220dp"
             android:layout_marginTop="16dp"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/mentionedUsers"
+            app:layout_constraintTop_toBottomOf="@id/detailPostMentionedUsers"
             tools:background="@android:drawable/ic_dialog_map"
             tools:visibility="visible">
 
             <com.yandex.mapkit.mapview.MapView
-                android:id="@+id/mapView"
+                android:id="@+id/detailPostMapView"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 app:movable="true" />

@@ -10,6 +10,7 @@ import androidx.fragment.app.FragmentManager
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.yandex.mapkit.MapKitFactory
+import ru.netology.nework.fragment.EventsFragment
 import ru.netology.nework.fragment.PostsFragment
 
 class MainActivity : AppCompatActivity() {
@@ -81,7 +82,7 @@ class MainActivity : AppCompatActivity() {
         bottomNavigation.setOnItemSelectedListener { menuItem ->
             val fragmengt = when(menuItem.itemId){
                 R.id.navigation_posts -> PostsFragment()
-                R.id.navigation_events -> return@setOnItemSelectedListener true
+                R.id.navigation_events -> EventsFragment()
                 R.id.navigation_users -> return@setOnItemSelectedListener true
                 else -> return@setOnItemSelectedListener false
             }

@@ -22,6 +22,7 @@ import com.yandex.mapkit.mapview.MapView
 import com.yandex.runtime.image.ImageProvider
 import ru.netology.nework.R
 import ru.netology.nework.item.PostModel
+import ru.netology.nework.item.general.MapCoordinates
 
 class YandexMapController(
     private val mapView: MapView,
@@ -84,15 +85,15 @@ class YandexMapController(
         )
     }
 
-    fun showPoint(post: PostModel) {
-        post.mapCoordinates ?: return
+    fun showPoint(mapCoordinates: MapCoordinates?) {
+        mapCoordinates ?: return
         mapView.mapWindow.map.apply {
             isScrollGesturesEnabled = false
             isZoomGesturesEnabled = false
             isRotateGesturesEnabled = false
             isTiltGesturesEnabled = false
         }
-        val point = Point(post.mapCoordinates.latitude, post.mapCoordinates.longitude)
+        val point = Point(mapCoordinates.latitude, mapCoordinates.longitude)
         val currentPlacemark = mapView.mapWindow.map.mapObjects.addPlacemark()
         currentPlacemark.geometry = point
         val iconStyle = IconStyle().apply {

@@ -30,18 +30,18 @@ class NewPostFragment : Fragment(R.layout.fragment_new_post) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val post = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            arguments?.getSerializable("post", PostModel::class.java)
+            arguments?.getSerializable(PostModel::POST.get(), PostModel::class.java)
         } else {
             @Suppress("DEPRECATION")
-            arguments?.getSerializable("post") as? PostModel
+            arguments?.getSerializable(PostModel::POST.get()) as? PostModel
         }
-        val lastWorkplace = view.findViewById<TextInputEditText>(R.id.newLastWorkplace)
-        val content = view.findViewById<TextInputEditText>(R.id.newContent)
-        val link = view.findViewById<TextInputEditText>(R.id.newLink)
-        val attachmentPreview = view.findViewById<ImageView>(R.id.newAttachmentPreview)
-        val mentionedUsers = view.findViewById<TextInputEditText>(R.id.newMentionedUsers)
+        val lastWorkplace = view.findViewById<TextInputEditText>(R.id.newPostLastWorkplace)
+        val content = view.findViewById<TextInputEditText>(R.id.newPostContent)
+        val link = view.findViewById<TextInputEditText>(R.id.newPostLink)
+        val attachmentPreview = view.findViewById<ImageView>(R.id.newPostAttachmentPreview)
+        val mentionedUsers = view.findViewById<TextInputEditText>(R.id.newPostMentionedUsers)
         val savePost = view.findViewById<MaterialButton>(R.id.savePost)
-        val mapView = view.findViewById<MapView>(R.id.newMapView)
+        val mapView = view.findViewById<MapView>(R.id.newPostMapView)
         if (post == null) {
             mapController = YandexMapController(mapView, requireContext())
             userLocationFragment(mapView)
@@ -52,7 +52,7 @@ class NewPostFragment : Fragment(R.layout.fragment_new_post) {
             attachmentPreview.setImageURI(post.attachmentURL?.toUri())
             mentionedUsers.setText(post.mentionedUsers.toString())
             mapController = YandexMapController(mapView, requireContext())
-            mapController?.showPoint(post)
+            mapController?.showPoint(post.mapCoordinates)
         }
     }
 

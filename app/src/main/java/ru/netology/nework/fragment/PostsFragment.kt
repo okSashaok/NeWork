@@ -3,15 +3,14 @@ package ru.netology.nework.fragment
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.annotation.DrawableRes
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import ru.netology.nework.R
 import ru.netology.nework.adapter.PostsAdapter
-import ru.netology.nework.item.AttachmentType
-import ru.netology.nework.item.MapCoordinates
+import ru.netology.nework.item.general.AttachmentType
+import ru.netology.nework.item.general.MapCoordinates
 import ru.netology.nework.item.PostModel
 
 class PostsFragment : Fragment(R.layout.fragment_posts) {
@@ -63,7 +62,7 @@ class PostsFragment : Fragment(R.layout.fragment_posts) {
             onPostClick = { post ->
                 val fragment = PostDetailFragment().apply {
                     arguments = Bundle().apply {
-                        putSerializable("post", post)
+                        putSerializable(PostModel::POST.get(), post)
                     }
                 }
                 requireActivity().supportFragmentManager.beginTransaction()
@@ -93,7 +92,7 @@ class PostsFragment : Fragment(R.layout.fragment_posts) {
             onEditClick = { post ->
                 val fragment = NewPostFragment().apply {
                     arguments = Bundle().apply {
-                        putSerializable("post", post)
+                        putSerializable(PostModel::POST.get(), post)
                     }
                 }
                 requireActivity().supportFragmentManager.beginTransaction()
