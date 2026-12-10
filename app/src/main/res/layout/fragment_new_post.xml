@@ -20,161 +20,208 @@
             android:layout_height="wrap_content"
             android:padding="16dp">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilLastWorkplace"
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/requiredFieldsCard"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="Место работы (или «В поиске работы»)"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/newPostLastWorkplace"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textCapWords"
-                    android:maxLines="1"
-                    tools:text="В поиске работы" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilPostContent"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="Текст поста"
+                app:cardBackgroundColor="#F4F8FF"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:contentPadding="14dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tilLastWorkplace">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/newPostContent"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="top"
-                    android:inputType="textMultiLine|textCapSentences"
-                    android:minLines="4"
-                    tools:text="Полный текст поста" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilPostLink"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="Ссылка (необязательно)"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tilPostContent">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/newPostLink"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textUri"
-                    android:maxLines="1"
-                    tools:text="https://example.com" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <FrameLayout
-                android:id="@+id/newAttachment"
-                android:layout_width="0dp"
-                android:layout_height="220dp"
-                android:layout_marginTop="12dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tilPostLink">
-
-                <ImageView
-                    android:id="@+id/newPostAttachmentPreview"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="Предпросмотр вложения"
-                    android:scaleType="centerCrop"
-                    tools:srcCompat="@tools:sample/backgrounds/scenic" />
+                app:layout_constraintTop_toTopOf="parent"
+                app:strokeColor="#90CAF9"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
-                    android:id="@+id/attachmentOverlayActions"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="bottom|start"
-                    android:layout_margin="8dp"
-                    android:background="#99000000"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="4dp">
+                    android:orientation="vertical">
 
-                    <ImageButton
-                        android:id="@+id/attachPhoto"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Прикрепить фото"
-                        android:src="@android:drawable/ic_menu_gallery" />
+                    <TextView
+                        android:id="@+id/tvRequiredFieldsHeader"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Обязательные поля"
+                        android:textAppearance="?attr/textAppearanceTitleSmall"
+                        android:textColor="#0D47A1"
+                        android:textStyle="bold" />
 
-                    <ImageButton
-                        android:id="@+id/attachAudio"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Прикрепить аудио"
-                        android:src="@android:drawable/ic_btn_speak_now" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilLastWorkplace"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:hint="Место работы (по умолчанию «В поиске работы»)">
 
-                    <ImageButton
-                        android:id="@+id/attachVideo"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Прикрепить видео"
-                        android:src="@android:drawable/ic_media_play" />
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/newPostLastWorkplace"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textCapWords"
+                            android:maxLines="1"
+                            tools:text="В поиске работы" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilPostContent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Текст поста">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/newPostContent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top"
+                            android:inputType="textMultiLine|textCapSentences"
+                            android:minLines="4"
+                            tools:text="Полный текст поста" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <ImageButton
-                    android:id="@+id/newRemoveAttachment"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:layout_gravity="top|end"
-                    android:layout_margin="8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Удалить вложение"
-                    android:src="@android:drawable/ic_menu_close_clear_cancel" />
-            </FrameLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilMentionedUsers"
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/optionalFieldsCard"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:hint="Упомянутые пользователи [@user1, @user2]"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="#F6F7F9"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:contentPadding="14dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/newAttachment">
+                app:layout_constraintTop_toBottomOf="@id/requiredFieldsCard"
+                app:strokeColor="#D5D9E0"
+                app:strokeWidth="1dp">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/newPostMentionedUsers"
+                <LinearLayout
+                    android:id="@+id/optionalFieldsSection"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="text"
-                    android:maxLines="2"
-                    tools:text="@user1, @user2" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:orientation="vertical">
 
-            <FrameLayout
-                android:id="@+id/newMapContainer"
-                android:layout_width="0dp"
-                android:layout_height="220dp"
-                android:layout_marginTop="16dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tilMentionedUsers"
-                tools:background="@android:drawable/ic_dialog_map">
+                    <TextView
+                        android:id="@+id/tvOptionalFieldsHeader"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Необязательные поля"
+                        android:textAppearance="?attr/textAppearanceTitleSmall"
+                        android:textColor="#4A5568"
+                        android:textStyle="bold" />
 
-                <com.yandex.mapkit.mapview.MapView
-                    android:id="@+id/newPostMapView"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    app:movable="true" />
-            </FrameLayout>
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilPostLink"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:hint="Ссылка">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/newPostLink"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textUri"
+                            android:maxLines="1"
+                            tools:text="https://example.com" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <FrameLayout
+                        android:id="@+id/newAttachment"
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:layout_marginTop="12dp">
+
+                        <ImageView
+                            android:id="@+id/newPostAttachmentPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Предпросмотр вложения"
+                            android:scaleType="centerCrop"
+                            tools:srcCompat="@tools:sample/backgrounds/scenic" />
+
+                        <LinearLayout
+                            android:id="@+id/attachmentOverlayActions"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|start"
+                            android:layout_margin="8dp"
+                            android:background="#99000000"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="4dp">
+
+                            <ImageButton
+                                android:id="@+id/attachPhoto"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:contentDescription="Прикрепить фото"
+                                android:src="@android:drawable/ic_menu_gallery" />
+
+                            <ImageButton
+                                android:id="@+id/attachAudio"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:contentDescription="Прикрепить аудио"
+                                android:src="@android:drawable/ic_btn_speak_now" />
+
+                            <ImageButton
+                                android:id="@+id/attachVideo"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:contentDescription="Прикрепить видео"
+                                android:src="@android:drawable/ic_media_play" />
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/newRemoveAttachment"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_gravity="top|end"
+                            android:layout_margin="8dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="Удалить вложение"
+                            android:src="@android:drawable/ic_menu_close_clear_cancel" />
+                    </FrameLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilMentionedUsers"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Упомянутые пользователи [@user1, @user2]">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/newPostMentionedUsers"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text"
+                            android:maxLines="2"
+                            tools:text="@user1, @user2" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <FrameLayout
+                        android:id="@+id/newMapContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:layout_marginTop="12dp"
+                        tools:background="@android:drawable/ic_dialog_map">
+
+                        <com.yandex.mapkit.mapview.MapView
+                            android:id="@+id/newPostMapView"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            app:movable="true" />
+                    </FrameLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
