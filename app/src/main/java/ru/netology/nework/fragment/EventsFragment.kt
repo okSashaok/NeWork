@@ -66,7 +66,7 @@ class EventsFragment : Fragment(R.layout.fragment_events) {
         val events = view.findViewById<RecyclerView>(R.id.events)
         val addEvent = view.findViewById<FloatingActionButton>(R.id.addEvent)
         adapter = EventsAdapter(
-            onPostClick = { event ->
+            onEventClick = { event ->
                 val fragment = EventDetailFragment().apply {
                     arguments = Bundle().apply {
                         putSerializable(EventModel::EVENT.get(), event)

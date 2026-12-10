@@ -19,7 +19,7 @@ class EventDiffCallback : DiffUtil.ItemCallback<EventModel>() {
 }
 
 class EventsAdapter(
-    private val onPostClick: (EventModel) -> Unit,
+    private val onEventClick: (EventModel) -> Unit,
     private val onLikeClick: (EventModel) -> Unit,
     private val onEditClick: (EventModel) -> Unit,
     private val onDeleteClick: (EventModel) -> Unit
@@ -33,7 +33,7 @@ class EventsAdapter(
             .inflate(R.layout.item_event, parent, false)
         return EventViewHolder(
             itemView = view,
-            onPostClick = onPostClick,
+            onEventClick = onEventClick,
             onLikeClick = onLikeClick,
             onEditClick = onEditClick,
             onDeleteClick = onDeleteClick

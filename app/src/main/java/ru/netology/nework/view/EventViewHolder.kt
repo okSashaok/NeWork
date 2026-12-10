@@ -18,7 +18,7 @@ import ru.netology.nework.item.general.EventType
 
 class EventViewHolder(
     itemView: View,
-    private val onPostClick: (EventModel) -> Unit,
+    private val onEventClick: (EventModel) -> Unit,
     private val onLikeClick: (EventModel) -> Unit,
     private val onEditClick: (EventModel) -> Unit,
     private val onDeleteClick: (EventModel) -> Unit
@@ -35,7 +35,7 @@ class EventViewHolder(
     private val like = itemView.findViewById<MaterialButton>(R.id.likeEVENT)
     fun bind(event: EventModel) {
         itemView.setOnClickListener {
-            onPostClick(event)
+            onEventClick(event)
         }
         authorName.text = event.authorName
         publicationTime.text = event.publicationTime
