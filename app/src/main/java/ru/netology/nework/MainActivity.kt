@@ -12,8 +12,9 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.yandex.mapkit.MapKitFactory
 import ru.netology.nework.fragment.EventsFragment
-import ru.netology.nework.fragment.LoginFragment
+import ru.netology.nework.fragment.SingInFragment
 import ru.netology.nework.fragment.PostsFragment
+import ru.netology.nework.fragment.SingUpFragment
 import ru.netology.nework.fragment.UsersFragment
 
 class MainActivity : AppCompatActivity() {
@@ -78,8 +79,8 @@ class MainActivity : AppCompatActivity() {
         val appBar = findViewById<MaterialToolbar>(R.id.appBar)
         appBar.setOnMenuItemClickListener { menuItem ->
             val fragment = when (menuItem.itemId) {
-                R.id.action_sign_in -> LoginFragment()
-                R.id.action_sign_up -> return@setOnMenuItemClickListener true
+                R.id.action_sign_in -> SingInFragment()
+                R.id.action_sign_up -> SingUpFragment()
                 R.id.action_profile -> return@setOnMenuItemClickListener true
                 else -> return@setOnMenuItemClickListener false
             }

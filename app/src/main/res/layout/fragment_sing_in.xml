@@ -32,7 +32,7 @@
             android:text="Вход в аккаунт"
             android:textAppearance="?attr/textAppearanceHeadlineMedium"
             android:textStyle="bold"
-            app:layout_constraintBottom_toTopOf="@id/layoutLogin"
+            app:layout_constraintBottom_toTopOf="@id/singInLayoutLogin"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -40,20 +40,20 @@
             app:layout_constraintVertical_chainStyle="packed" />
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/layoutLogin"
+            android:id="@+id/singInLayoutLogin"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:hint="Логин"
             app:errorEnabled="true"
             app:errorIconDrawable="@null"
-            app:layout_constraintBottom_toTopOf="@id/layoutPassword"
+            app:layout_constraintBottom_toTopOf="@id/singInLayoutPassword"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvLoginTitle">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/login"
+                android:id="@+id/singInLogin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:imeOptions="actionNext"
@@ -63,7 +63,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/layoutPassword"
+            android:id="@+id/singInLayoutPassword"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -71,13 +71,13 @@
             app:endIconMode="password_toggle"
             app:errorEnabled="true"
             app:errorIconDrawable="@null"
-            app:layout_constraintBottom_toTopOf="@id/buttonSignIn"
+            app:layout_constraintBottom_toTopOf="@id/singInButton"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layoutLogin">
+            app:layout_constraintTop_toBottomOf="@id/singInLayoutLogin">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/password"
+                android:id="@+id/singInPassword"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:imeOptions="actionDone"
@@ -87,7 +87,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonSignIn"
+            android:id="@+id/singInButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -95,20 +95,20 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layoutPassword" />
+            app:layout_constraintTop_toBottomOf="@id/singInLayoutPassword" />
 
         <ProgressBar
-            android:id="@+id/loginProgress"
+            android:id="@+id/singInProgress"
             style="?android:attr/progressBarStyleSmall"
             android:layout_width="42dp"
             android:layout_height="42dp"
-            android:layout_marginEnd="-0dp"
+            android:layout_marginEnd="0dp"
             android:elevation="8dp"
             android:indeterminateTint="?attr/colorOnPrimary"
             android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="@id/buttonSignIn"
-            app:layout_constraintEnd_toEndOf="@id/buttonSignIn"
-            app:layout_constraintTop_toTopOf="@id/buttonSignIn"
+            app:layout_constraintBottom_toBottomOf="@id/singInButton"
+            app:layout_constraintEnd_toEndOf="@id/singInButton"
+            app:layout_constraintTop_toTopOf="@id/singInButton"
             tools:visibility="visible" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

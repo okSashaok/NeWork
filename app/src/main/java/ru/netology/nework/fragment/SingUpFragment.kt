@@ -1,0 +1,129 @@
+package ru.netology.nework.fragment
+
+import android.graphics.BitmapFactory
+import android.net.Uri
+import android.os.Bundle
+import android.view.View
+import android.widget.ProgressBar
+import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.imageview.ShapeableImageView
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
+import ru.netology.nework.R
+
+class SingUpFragment : Fragment(R.layout.fragment_sing_up) {
+    private var onAvatarPicked: ((Uri) -> Unit)? = null
+    private val pickAvatarLauncher =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+            uri?.let {
+                onAvatarPicked?.invoke(uri)
+            }
+        }
+
+    private fun inputError(
+        layoutObject: TextInputLayout,
+        inputObject: TextInputEditText,
+        error: String
+    ): Boolean {
+        if (inputObject.text.isNullOrEmpty()) {
+            layoutObject.error = error
+            return true
+        } else {
+            layoutObject.error = null
+            return false
+        }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val avatar = view.findViewById<ShapeableImageView>(R.id.singUpAvatar)
+        val avatarError = view.findViewById<TextView>(R.id.signUpAvatarError)
+        val buttonPickAvatar = view.findViewById<MaterialButton>(R.id.singUpButtonPickAvatar)
+        val buttonRemoveAvatar = view.findViewById<MaterialButton>(R.id.singUpButtonRemoveAvatar)
+        val layoutLogin = view.findViewById<TextInputLayout>(R.id.singUpLayoutLogin)
+        val login = view.findViewById<TextInputEditText>(R.id.singUpLogin)
+        val layoutName = view.findViewById<TextInputLayout>(R.id.singUpLayoutName)
+        val name = view.findViewById<TextInputEditText>(R.id.singUpName)
+        val layoutPassword = view.findViewById<TextInputLayout>(R.id.singUpLayoutPassword)
+        val password = view.findViewById<TextInputEditText>(R.id.singUpPassword)
+        val layoutRepeatPassword =
+            view.findViewById<TextInputLayout>(R.id.singUpLayoutRepeatPassword)
+        val repeatPassword = view.findViewById<TextInputEditText>(R.id.singUpRepeatPassword)
+        val buttonSignUp = view.findViewById<MaterialButton>(R.id.signUpButton)
+        val progress = view.findViewById<ProgressBar>(R.id.signUpProgress)
+        buttonPickAvatar.setOnClickListener {
+            pickAvatarLauncher.launch("image/*")
+            onAvatarPicked = { uri ->
+                onAvatarPicked.apply {
+                    val resolver = requireContext().contentResolver
+                    val mimeType = resolver.getType(uri)?.lowercase()
+                    if (mimeType != "image/jpeg" && mimeType != "image/png") {
+                        avatarError.text = "Выберите изображение в формате JPEG или PNG"
+                        return@apply
+                    }
+                    val options = BitmapFactory.Options().apply {
+                        inJustDecodeBounds = true
+                    }
+                    val decoded = resolver.openInputStream(uri)?.use { stream ->
+                        BitmapFactory.decodeStream(stream, null, options)
+                    }
+                    if(decoded != null){
+                        avatarError.text = "Не удалось открыть файл"
+                        return@apply
+                    }
+                    if (options.outWidth > 2048 || options.outHeight > 2048) {
+                        avatarError.text = "Размер изображения превышает 2048×2048"
+                        return@apply
+                    }
+                    avatarError.text = null
+                    avatar.setImageURI(uri)
+                    buttonRemoveAvatar.isVisible = true
+                }
+            }
+        }
+        buttonRemoveAvatar.setOnClickListener {
+            avatar.setImageURI(null)
+            buttonRemoveAvatar.isVisible = true
+        }
+        buttonSignUp.setOnClickListener {
+            buttonSignUp.isClickable = false
+            var singUn = true
+            if (inputError(layoutLogin, login, "Введите логин!")) {
+                singUn = false
+            }
+            if (inputError(layoutName, name, "Введите имя!")) {
+                singUn = false
+            }
+            if (inputError(layoutPassword, password, "Введите пароль!")) {
+                singUn = false
+            }
+            if (password.text?.toString() != repeatPassword.text?.toString()) {
+                layoutRepeatPassword.error = "Пароли не совпадают!"
+                singUn = false
+            } else {
+                layoutRepeatPassword.error = null
+            }
+            if (singUn) {
+                login.isEnabled = false
+                password.isEnabled = false
+                buttonSignUp.isClickable = false
+                progress.isVisible = true
+            } else {
+                buttonSignUp.isClickable = true
+            }
+            /*
+            В случае получения от сервера 400 кода следует отобразить ошибку в виде тоста «Пользователь с таким логином уже зарегистрирован».
+            Toast.makeText(
+                requireContext(),
+                "Пользователь с таким логином уже зарегистрирован",
+                Toast.LENGTH_SHORT
+            ).show()
+            */
+        }
+    }
+
+}
