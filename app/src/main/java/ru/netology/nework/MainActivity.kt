@@ -1,6 +1,7 @@
 package ru.netology.nework
 
 import android.os.Bundle
+import android.view.MenuItem
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -11,19 +12,31 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.yandex.mapkit.MapKitFactory
 import ru.netology.nework.fragment.EventsFragment
+import ru.netology.nework.fragment.LoginFragment
 import ru.netology.nework.fragment.PostsFragment
 import ru.netology.nework.fragment.UsersFragment
 
 class MainActivity : AppCompatActivity() {
+    var appBarItem: MenuItem? = null
+    private fun restorationActivityAppBarItem() {
+        appBarItem?.apply {
+            isEnabled = true
+            appBarItem = null
+        }
+    }
+
+    private fun addFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.container, fragment)
+            .addToBackStack(null)
+            .commit()
+    }
+
     private fun openFragment(fragment: Fragment) {
+        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
         supportFragmentManager.beginTransaction()
             .replace(R.id.container, fragment)
             .commit()
-    }
-    private fun openRootFragment(fragment: Fragment){
-        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
-        supportFragmentManager.executePendingTransactions()
-        openFragment(fragment)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,10 +47,15 @@ class MainActivity : AppCompatActivity() {
         MapKitFactory.initialize(this)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { mainView, insets ->
             ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.bottomNavigation)) { bottomNavigationView, insets ->
-                ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.container)){ containerView, insets ->
+                ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.container)) { containerView, insets ->
                     val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
                     val navigation = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
-                    mainView.setPadding(systemBars.left, systemBars.top, systemBars.right, navigation.bottom)
+                    mainView.setPadding(
+                        systemBars.left,
+                        systemBars.top,
+                        systemBars.right,
+                        navigation.bottom
+                    )
                     val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
                     val isKeyboardOpen = ime.bottom > 0
                     val bottomPadding = if (isKeyboardOpen) ime.bottom else systemBars.bottom
@@ -59,40 +77,34 @@ class MainActivity : AppCompatActivity() {
 
         val appBar = findViewById<MaterialToolbar>(R.id.appBar)
         appBar.setOnMenuItemClickListener { menuItem ->
-            when (menuItem.itemId) {
-                R.id.action_sign_in -> {
-                    // TODO: переход на экран входа
-                    true
-                }
-
-                R.id.action_sign_up -> {
-                    // TODO: переход на экран регистрации
-                    true
-                }
-
-                R.id.action_profile -> {
-                    // TODO: переход на экран профиля
-                    true
-                }
-
-                else -> false
+            val fragment = when (menuItem.itemId) {
+                R.id.action_sign_in -> LoginFragment()
+                R.id.action_sign_up -> return@setOnMenuItemClickListener true
+                R.id.action_profile -> return@setOnMenuItemClickListener true
+                else -> return@setOnMenuItemClickListener false
             }
+            if (appBarItem != menuItem) {
+                appBarItem = menuItem
+                menuItem?.isEnabled = false
+            }
+            addFragment(fragment)
+            true
         }
-
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         bottomNavigation.setOnItemSelectedListener { menuItem ->
-            val fragmengt = when(menuItem.itemId){
+            val fragment = when (menuItem.itemId) {
                 R.id.navigation_posts -> PostsFragment()
                 R.id.navigation_events -> EventsFragment()
                 R.id.navigation_users -> UsersFragment()
                 else -> return@setOnItemSelectedListener false
             }
-            openRootFragment(fragmengt)
+            restorationActivityAppBarItem()
+            openFragment(fragment)
             true
         }
         bottomNavigation.setOnItemReselectedListener { menuItem ->
+            restorationActivityAppBarItem()
             supportFragmentManager.popBackStack()
-            supportFragmentManager.executePendingTransactions()
         }
     }
 }
