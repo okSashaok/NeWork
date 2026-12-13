@@ -18,17 +18,19 @@ import com.yandex.mapkit.location.LocationListener
 import com.yandex.mapkit.location.LocationStatus
 import com.yandex.mapkit.map.CameraPosition
 import com.yandex.mapkit.map.IconStyle
+import com.yandex.mapkit.map.InputListener
+import com.yandex.mapkit.map.Map
 import com.yandex.mapkit.mapview.MapView
 import com.yandex.runtime.image.ImageProvider
 import ru.netology.nework.R
-import ru.netology.nework.item.PostModel
-import ru.netology.nework.item.general.MapCoordinates
+import ru.netology.nework.general.MapCoordinates
 
 class YandexMapController(
     private val mapView: MapView,
     private val requireContext: Context
 ) {
     private var locationListener: LocationListener? = null
+    private var inputListener: InputListener? = null
 
     private fun bitmapImageProvider(@DrawableRes resId: Int): ImageProvider? {
         val drawable = ContextCompat.getDrawable(requireContext, resId) ?: return null
@@ -50,7 +52,8 @@ class YandexMapController(
             Manifest.permission.ACCESS_FINE_LOCATION
         )
         if (permissionGranted == PackageManager.PERMISSION_GRANTED) {
-            val userLocation = MapKitFactory.getInstance().createUserLocationLayer(mapView.mapWindow)
+            val userLocation =
+                MapKitFactory.getInstance().createUserLocationLayer(mapView.mapWindow)
             userLocation.isVisible = true
             userLocation.isHeadingModeActive = true
             val locationManager = MapKitFactory.getInstance().createLocationManager()
@@ -87,14 +90,10 @@ class YandexMapController(
 
     fun showPoint(mapCoordinates: MapCoordinates?) {
         mapCoordinates ?: return
-        mapView.mapWindow.map.apply {
-            isScrollGesturesEnabled = false
-            isZoomGesturesEnabled = false
-            isRotateGesturesEnabled = false
-            isTiltGesturesEnabled = false
-        }
+        val map = mapView.mapWindow.map
+        map.mapObjects.clear()
         val point = Point(mapCoordinates.latitude, mapCoordinates.longitude)
-        val currentPlacemark = mapView.mapWindow.map.mapObjects.addPlacemark()
+        val currentPlacemark = map.mapObjects.addPlacemark()
         currentPlacemark.geometry = point
         val iconStyle = IconStyle().apply {
             anchor = PointF(0.5f, 1.0f)
@@ -104,11 +103,31 @@ class YandexMapController(
             currentPlacemark.setIcon(icon, iconStyle)
 
         }
-        mapView.mapWindow.map.move(
+        map.move(
             CameraPosition(point, 15f, 0.0f, 0.0f),
             Animation(Animation.Type.SMOOTH, 0.4f),
             null
         )
+    }
+
+    fun setOnClickListener(onClick: (MapCoordinates) -> Unit) {
+        if(inputListener == null){
+            inputListener = object : InputListener {
+                override fun onMapTap(map: Map, point: Point) {
+                    onClick(
+                        MapCoordinates(
+                            latitude = point.latitude,
+                            longitude = point.longitude
+                        )
+                    )
+                }
+
+                override fun onMapLongTap(p0: Map, p1: Point) {
+                    TODO("Not yet implemented")
+                }
+            }
+            mapView.mapWindow.map.addInputListener(inputListener!!)
+        }
     }
 
     fun onStart() {

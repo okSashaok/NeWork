@@ -1,5 +1,6 @@
 package ru.netology.nework
 
+import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.enableEdgeToEdge
@@ -7,18 +8,28 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentManager
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.yandex.mapkit.MapKitFactory
-import ru.netology.nework.fragment.EventsFragment
-import ru.netology.nework.fragment.SingInFragment
-import ru.netology.nework.fragment.PostsFragment
-import ru.netology.nework.fragment.SingUpFragment
-import ru.netology.nework.fragment.UsersFragment
+import ru.netology.nework.event.EventsFragment
+import ru.netology.nework.sing.SingInFragment
+import ru.netology.nework.post.PostsFragment
+import ru.netology.nework.sing.SingUpFragment
+import ru.netology.nework.user.UsersFragment
 
 class MainActivity : AppCompatActivity() {
     var appBarItem: MenuItem? = null
+    companion object{
+        fun addFragment(fragment: Fragment, requireContext: Context){
+            val activity = requireContext as FragmentActivity
+            activity.supportFragmentManager.beginTransaction()
+                .replace(R.id.container, fragment)
+                .addToBackStack(null)
+                .commit()
+        }
+    }
     private fun restorationActivityAppBarItem() {
         appBarItem?.apply {
             isEnabled = true
@@ -83,6 +94,10 @@ class MainActivity : AppCompatActivity() {
                 R.id.action_sign_up -> SingUpFragment()
                 R.id.action_profile -> return@setOnMenuItemClickListener true
                 else -> return@setOnMenuItemClickListener false
+            }
+            if(appBarItem != null){
+                supportFragmentManager.popBackStack()
+                appBarItem?.isEnabled = true
             }
             if (appBarItem != menuItem) {
                 appBarItem = menuItem

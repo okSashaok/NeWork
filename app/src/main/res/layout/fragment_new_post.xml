@@ -5,15 +5,36 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/newPostAppBar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurface"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:title="Новый пост">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/newPostButtonSave"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="8dp"
+            android:text="Сохранить" />
+
+    </com.google.android.material.appbar.MaterialToolbar>
+
     <ScrollView
         android:id="@+id/scrollContent"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@id/bottomActionBar"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/newPostAppBar">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -109,7 +130,7 @@
                         android:id="@+id/tvOptionalFieldsHeader"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Необязательные поля"
+                        android:text="Необязательные поля и вложения"
                         android:textAppearance="?attr/textAppearanceTitleSmall"
                         android:textColor="#4A5568"
                         android:textStyle="bold" />
@@ -130,120 +151,82 @@
                             tools:text="https://example.com" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <FrameLayout
-                        android:id="@+id/newAttachment"
-                        android:layout_width="match_parent"
-                        android:layout_height="220dp"
-                        android:layout_marginTop="12dp">
-
-                        <ImageView
-                            android:id="@+id/newPostAttachmentPreview"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="Предпросмотр вложения"
-                            android:scaleType="centerCrop"
-                            tools:srcCompat="@tools:sample/backgrounds/scenic" />
-
-                        <LinearLayout
-                            android:id="@+id/attachmentOverlayActions"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="bottom|start"
-                            android:layout_margin="8dp"
-                            android:background="#99000000"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="4dp">
-
-                            <ImageButton
-                                android:id="@+id/attachPhoto"
-                                android:layout_width="36dp"
-                                android:layout_height="36dp"
-                                android:background="?attr/selectableItemBackgroundBorderless"
-                                android:contentDescription="Прикрепить фото"
-                                android:src="@android:drawable/ic_menu_gallery" />
-
-                            <ImageButton
-                                android:id="@+id/attachAudio"
-                                android:layout_width="36dp"
-                                android:layout_height="36dp"
-                                android:background="?attr/selectableItemBackgroundBorderless"
-                                android:contentDescription="Прикрепить аудио"
-                                android:src="@android:drawable/ic_btn_speak_now" />
-
-                            <ImageButton
-                                android:id="@+id/attachVideo"
-                                android:layout_width="36dp"
-                                android:layout_height="36dp"
-                                android:background="?attr/selectableItemBackgroundBorderless"
-                                android:contentDescription="Прикрепить видео"
-                                android:src="@android:drawable/ic_media_play" />
-                        </LinearLayout>
-
-                        <ImageButton
-                            android:id="@+id/newRemoveAttachment"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:layout_gravity="top|end"
-                            android:layout_margin="8dp"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:contentDescription="Удалить вложение"
-                            android:src="@android:drawable/ic_menu_close_clear_cancel" />
-                    </FrameLayout>
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilMentionedUsers"
+                    <TextView
+                        android:id="@+id/tvAttachmentsLabel"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:hint="Упомянутые пользователи [@user1, @user2]">
+                        android:layout_marginTop="14dp"
+                        android:text="Вложения"
+                        android:textAppearance="?attr/textAppearanceLabelLarge"
+                        android:textColor="#2D3748" />
 
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/newPostMentionedUsers"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:inputType="text"
-                            android:maxLines="2"
-                            tools:text="@user1, @user2" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <FrameLayout
-                        android:id="@+id/newMapContainer"
+                    <HorizontalScrollView
                         android:layout_width="match_parent"
-                        android:layout_height="220dp"
-                        android:layout_marginTop="12dp"
-                        tools:background="@android:drawable/ic_dialog_map">
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:scrollbars="none">
 
-                        <com.yandex.mapkit.mapview.MapView
-                            android:id="@+id/newPostMapView"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            app:movable="true" />
-                    </FrameLayout>
+                        <LinearLayout
+                            android:id="@+id/attachmentButtonsRow"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/newPostButtonPhoto"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:text="Фото"
+                                tools:icon="@drawable/add_24dp"
+                                tools:iconTint="#00FF00" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/newPostButtonAudio"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:text="Аудио"
+                                tools:icon="@drawable/add_24dp"
+                                tools:iconTint="#00FF00" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/newPostButtonVideo"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Видео"
+                                tools:icon="@drawable/add_24dp"
+                                tools:iconTint="#00FF00" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/newPostButtonMentionedUsers"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Выбрать упомянутых пользователей"
+                        app:icon="@android:drawable/ic_menu_add"
+                        app:iconTint="#718096" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/newPostButtonLocation"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="Выбрать локацию на карте"
+                        app:icon="@android:drawable/ic_menu_add"
+                        app:iconTint="#718096" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
-
-    <LinearLayout
-        android:id="@+id/bottomActionBar"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:gravity="end|center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/savePost"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Опубликовать" />
-
-    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
