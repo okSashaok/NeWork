@@ -5,15 +5,36 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/newEventAppBar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurface"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:title="Новое событие">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/newEventButtonSave"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="8dp"
+            android:text="Сохранить" />
+
+    </com.google.android.material.appbar.MaterialToolbar>
+
     <ScrollView
         android:id="@+id/scrollContent"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@id/bottomActionBar"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/newEventAppBar">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -64,21 +85,13 @@
                             tools:text="В поиске работы" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilEventTime"
-                        android:layout_width="match_parent"
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/newEventButtonDate"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:hint="Дата и время (dd.MM.yyyy HH:mm)">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/newEventTime"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:inputType="datetime"
-                            android:maxLines="1"
-                            tools:text="15.12.2026 18:30" />
-                    </com.google.android.material.textfield.TextInputLayout>
+                        android:text="Выбрать дату" />
 
                     <TextView
                         android:id="@+id/labelEventType"
@@ -86,39 +99,38 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="Тип события"
-                        android:textAppearance="?attr/textAppearanceLabelLarge" />
+                        android:textAppearance="?attr/textAppearanceLabelLarge"
+                        android:textColor="#2D3748" />
 
-                    <com.google.android.material.button.MaterialButtonToggleGroup
-                        android:id="@+id/eventTypeToggleGroup"
+                    <RadioGroup
+                        android:id="@+id/newEventTypeRadioGroup"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        app:checkedButton="@id/buttonEventOffline"
-                        app:singleSelection="true">
+                        android:orientation="horizontal">
 
-                        <com.google.android.material.button.MaterialButton
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/buttonEventOnline"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:checked="true"
+                            android:text="Онлайн" />
+
+                        <com.google.android.material.radiobutton.MaterialRadioButton
                             android:id="@+id/buttonEventOffline"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Офлайн" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/buttonEventOnline"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Онлайн" />
-                    </com.google.android.material.button.MaterialButtonToggleGroup>
+                    </RadioGroup>
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilEventContent"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:hint="Описание события">
+                        android:hint="Текст / описание события">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/newEventContent"
@@ -158,7 +170,7 @@
                         android:id="@+id/tvOptionalEventFieldsHeader"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Необязательные поля"
+                        android:text="Необязательные поля и вложения"
                         android:textAppearance="?attr/textAppearanceTitleSmall"
                         android:textColor="#4A5568"
                         android:textStyle="bold" />
@@ -179,136 +191,82 @@
                             tools:text="https://example.com/event" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <FrameLayout
-                        android:id="@+id/newEventAttachment"
+                    <TextView
+                        android:id="@+id/tvEventAttachmentsLabel"
                         android:layout_width="match_parent"
-                        android:layout_height="220dp"
-                        android:layout_marginTop="12dp">
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="Вложения"
+                        android:textAppearance="?attr/textAppearanceLabelLarge"
+                        android:textColor="#2D3748" />
 
-                        <ImageView
-                            android:id="@+id/newEventAttachmentPreview"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="Предпросмотр вложения события"
-                            android:scaleType="centerCrop"
-                            tools:srcCompat="@tools:sample/backgrounds/scenic" />
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:scrollbars="none">
 
                         <LinearLayout
-                            android:id="@+id/eventAttachmentOverlayActions"
+                            android:id="@+id/eventAttachmentButtonsRow"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="bottom|start"
-                            android:layout_margin="8dp"
-                            android:background="#99000000"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="4dp">
+                            android:orientation="horizontal">
 
-                            <ImageButton
-                                android:id="@+id/attachEventPhoto"
-                                android:layout_width="36dp"
-                                android:layout_height="36dp"
-                                android:background="?attr/selectableItemBackgroundBorderless"
-                                android:contentDescription="Прикрепить фото"
-                                android:src="@android:drawable/ic_menu_gallery" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/newEventButtonPhoto"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:text="Фото"
+                                tools:icon="@drawable/add_24dp"
+                                tools:iconTint="#00FF00" />
 
-                            <ImageButton
-                                android:id="@+id/attachEventAudio"
-                                android:layout_width="36dp"
-                                android:layout_height="36dp"
-                                android:background="?attr/selectableItemBackgroundBorderless"
-                                android:contentDescription="Прикрепить аудио"
-                                android:src="@android:drawable/ic_btn_speak_now" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/newEventButtonAudio"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:text="Аудио"
+                                tools:icon="@drawable/add_24dp"
+                                tools:iconTint="#00FF00" />
 
-                            <ImageButton
-                                android:id="@+id/attachEventVideo"
-                                android:layout_width="36dp"
-                                android:layout_height="36dp"
-                                android:background="?attr/selectableItemBackgroundBorderless"
-                                android:contentDescription="Прикрепить видео"
-                                android:src="@android:drawable/ic_media_play" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/newEventButtonVideo"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Видео"
+                                tools:icon="@drawable/add_24dp"
+                                tools:iconTint="#00FF00" />
                         </LinearLayout>
+                    </HorizontalScrollView>
 
-                        <ImageButton
-                            android:id="@+id/newEventRemoveAttachment"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:layout_gravity="top|end"
-                            android:layout_margin="8dp"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:contentDescription="Удалить вложение"
-                            android:src="@android:drawable/ic_menu_close_clear_cancel" />
-                    </FrameLayout>
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilEventSpeakers"
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/newEventButtonSpeakers"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:hint="Спикеры [@user1, @user2]">
+                        android:layout_marginTop="14dp"
+                        android:text="Выбрать спикеров"
+                        app:icon="@android:drawable/ic_menu_add"
+                        app:iconTint="#718096" />
 
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/newEventSpeakers"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:inputType="text"
-                            android:maxLines="2"
-                            tools:text="@ivan_petrov" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilEventParticipants"
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/newEventButtonLocation"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:hint="Участники [@user1, @user2]">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/newEventParticipants"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:inputType="text"
-                            android:maxLines="2"
-                            tools:text="@ivan_petrov, @elena_k" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <FrameLayout
-                        android:id="@+id/newEventMapContainer"
-                        android:layout_width="match_parent"
-                        android:layout_height="220dp"
-                        android:layout_marginTop="12dp"
-                        tools:background="@android:drawable/ic_dialog_map">
-
-                        <com.yandex.mapkit.mapview.MapView
-                            android:id="@+id/newEventMapView"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            app:movable="true" />
-                    </FrameLayout>
+                        android:layout_marginTop="14dp"
+                        android:text="Выбрать локацию на карте"
+                        app:icon="@android:drawable/ic_menu_add"
+                        app:iconTint="#718096" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
-
-    <LinearLayout
-        android:id="@+id/bottomActionBar"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:gravity="end|center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/saveEvent"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Сохранить" />
-
-    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
