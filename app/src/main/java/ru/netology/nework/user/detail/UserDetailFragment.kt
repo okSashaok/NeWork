@@ -3,10 +3,10 @@ package ru.netology.nework.user.detail
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
+import com.google.android.material.imageview.ShapeableImageView
 import ru.netology.nework.R
 import ru.netology.nework.user.UserModel
 
@@ -21,7 +21,7 @@ class UserDetailFragment : Fragment(R.layout.fragment_user_detail) {
             arguments?.getSerializable(UserModel.Companion::USER.get()) as? UserModel
         }
         user ?: return
-        val avatar = view.findViewById<ImageView>(R.id.detailUserAvatar)
+        val avatar = view.findViewById<ShapeableImageView>(R.id.detailUserAvatar)
         val name = view.findViewById<TextView>(R.id.detailUserName)
         val login = view.findViewById<TextView>(R.id.detailUserLogin)
         avatar.setImageURI(user.userAvatar.toUri())
