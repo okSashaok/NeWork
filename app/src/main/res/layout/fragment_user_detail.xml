@@ -7,7 +7,7 @@
     android:background="?attr/colorSurface">
 
     <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/appBarLayout"
+        android:id="@+id/detailUserAppBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/colorSurface"
@@ -66,7 +66,6 @@
 
             </LinearLayout>
 
-            <!-- Закрепляемый Toolbar сверху -->
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
@@ -76,9 +75,8 @@
 
         </com.google.android.material.appbar.CollapsingToolbarLayout>
 
-        <!-- Табы: Стена и Работы -->
         <com.google.android.material.tabs.TabLayout
-            android:id="@+id/tabLayout"
+            android:id="@+id/detailUserTabLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:tabGravity="fill"
@@ -86,11 +84,13 @@
             app:tabMode="fixed">
 
             <com.google.android.material.tabs.TabItem
+                android:id="@+id/detailUserWall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Стена" />
 
             <com.google.android.material.tabs.TabItem
+                android:id="@+id/detailUserWorks"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Работы" />
@@ -99,9 +99,8 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- Контейнер для содержимого выбранной вкладки -->
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/viewPager"
+    <FrameLayout
+        android:id="@+id/detailUserContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
