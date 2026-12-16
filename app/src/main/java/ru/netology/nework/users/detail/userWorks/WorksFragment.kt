@@ -2,11 +2,14 @@ package ru.netology.nework.users.detail.userWorks
 
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import ru.netology.nework.R
 import ru.netology.nework.posts.detail.PostDetailFragment
+import ru.netology.nework.posts.newP.NewPostFragment
 
 class WorksFragment : Fragment(R.layout.fragment_works) {
     private lateinit var adapter: WorksAdapter
@@ -37,6 +40,7 @@ class WorksFragment : Fragment(R.layout.fragment_works) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val works = view.findViewById<RecyclerView>(R.id.works)
+        val addWork = view.findViewById<FloatingActionButton>(R.id.addWork)
         adapter = WorksAdapter(
             onWorkClick = { work ->
                 val fragment = PostDetailFragment().apply {
@@ -52,6 +56,20 @@ class WorksFragment : Fragment(R.layout.fragment_works) {
         )
         works.layoutManager = LinearLayoutManager(requireContext())
         works.adapter = adapter
+        addWork.setOnClickListener {
+            if (isAuthorized) {
+                requireActivity().supportFragmentManager.beginTransaction()
+                    .replace(R.id.container, NewPostFragment())
+                    .addToBackStack(null)
+                    .commit()
+            } else {
+                Toast.makeText(
+                    requireContext(),
+                    "Требуется вход/регистрация",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
         if (postsList.isEmpty()) {
             postsList = testWorks()
         }

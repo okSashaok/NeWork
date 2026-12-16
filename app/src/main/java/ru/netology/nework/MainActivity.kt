@@ -18,6 +18,7 @@ import ru.netology.nework.posts.PostsFragment
 import ru.netology.nework.sing.SingInFragment
 import ru.netology.nework.sing.SingUpFragment
 import ru.netology.nework.users.UsersFragment
+import ru.netology.nework.users.detail.UserDetailFragment
 
 class MainActivity : AppCompatActivity() {
     var appBarItem: MenuItem? = null
@@ -92,7 +93,7 @@ class MainActivity : AppCompatActivity() {
             val fragment = when (menuItem.itemId) {
                 R.id.action_sign_in -> SingInFragment()
                 R.id.action_sign_up -> SingUpFragment()
-                R.id.action_profile -> return@setOnMenuItemClickListener true
+                R.id.action_profile -> UserDetailFragment()
                 else -> return@setOnMenuItemClickListener false
             }
             if(appBarItem != null){

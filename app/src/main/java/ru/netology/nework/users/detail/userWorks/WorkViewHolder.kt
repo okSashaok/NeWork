@@ -19,6 +19,7 @@ class WorkViewHolder(
 ) : RecyclerView.ViewHolder(itemView) {
     private val companyName = itemView.findViewById<TextView>(R.id.workCompanyName)
     private val experience = itemView.findViewById<TextView>(R.id.workExperience)
+    private val workMenu = itemView.findViewById<ImageButton>(R.id.workMenu)
     private val jobTitle = itemView.findViewById<TextView>(R.id.workJobTitle)
     fun bind(work: WorkModel) {
         itemView.setOnClickListener {
@@ -26,6 +27,7 @@ class WorkViewHolder(
         }
         companyName.text = work.companyName
         experience.text = work.experienceStart + "—" + work.experienceEnd
+        workMenu.isVisible = work.isOwnedByMy
         jobTitle.text = work.jobTitle
     }
 }
