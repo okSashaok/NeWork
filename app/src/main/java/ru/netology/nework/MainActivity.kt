@@ -14,8 +14,8 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.yandex.mapkit.MapKitFactory
 import ru.netology.nework.events.EventsFragment
-import ru.netology.nework.sing.SingInFragment
 import ru.netology.nework.posts.PostsFragment
+import ru.netology.nework.sing.SingInFragment
 import ru.netology.nework.sing.SingUpFragment
 import ru.netology.nework.users.UsersFragment
 

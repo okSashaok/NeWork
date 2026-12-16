@@ -3,28 +3,28 @@ package ru.netology.nework.users.detail
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentActivity
-import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.tabs.TabLayout
-import ru.netology.nework.MainActivity
 import ru.netology.nework.R
 import ru.netology.nework.posts.PostsFragment
 import ru.netology.nework.users.UserModel
+import ru.netology.nework.users.detail.userWorks.WorksFragment
 
 class UserDetailFragment : Fragment(R.layout.fragment_user_detail) {
-    private var fragmentOpened: Boolean = false
+    private var fragmentIndex: Int? = null
     private fun openFragment(index: Int){
         val fragment = when (index) {
-            0 -> PostsFragment()
-            1 -> return
+            0 -> {
+                PostsFragment()
+            }
+            1 -> WorksFragment()
             else -> return
         }
+        fragmentIndex = index
         childFragmentManager.beginTransaction()
             .replace(R.id.detailUserContainer, fragment)
             .commit()
@@ -47,11 +47,15 @@ class UserDetailFragment : Fragment(R.layout.fragment_user_detail) {
         avatar.setImageURI(user.userAvatar.toUri())
         name.text = user.userName
         login.text = user.userLogin
-        if (fragmentOpened) {
-            appBarLayout.setExpanded(false)
-        } else {
+        if (fragmentIndex == null) {
             openFragment(tabLayout.selectedTabPosition)
-            fragmentOpened = true
+        } else {
+            fragmentIndex?.let { fragmentIndex ->
+                tabLayout.getTabAt(fragmentIndex)?.let { tab ->
+                    tabLayout.selectTab(tab)
+                }
+            }
+            appBarLayout.setExpanded(false)
         }
         tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener{
             override fun onTabReselected(tab: TabLayout.Tab) {
@@ -63,7 +67,7 @@ class UserDetailFragment : Fragment(R.layout.fragment_user_detail) {
             }
 
             override fun onTabUnselected(p0: TabLayout.Tab?) {
-                TODO("Not yet implemented")
+                //TODO("Not yet implemented")
             }
         })
         tabLayout.setOnClickListener {
