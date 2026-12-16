@@ -1,21 +1,18 @@
 package ru.netology.nework.users.detail.userWorks
 
-import android.content.Intent
-import android.net.Uri
 import android.view.View
 import android.widget.ImageButton
-import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.TextView
-import androidx.core.net.toUri
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.button.MaterialButton
 import ru.netology.nework.R
 
 class WorkViewHolder(
     itemView: View,
-    private val onWorkClick: (WorkModel) -> Unit
+    private val onWorkClick: (WorkModel) -> Unit,
+    private val onEditClick: (WorkModel) -> Unit,
+    private val onDeleteClick: (WorkModel) -> Unit
 ) : RecyclerView.ViewHolder(itemView) {
     private val companyName = itemView.findViewById<TextView>(R.id.workCompanyName)
     private val experience = itemView.findViewById<TextView>(R.id.workExperience)
@@ -28,6 +25,27 @@ class WorkViewHolder(
         companyName.text = work.companyName
         experience.text = work.experienceStart + "—" + work.experienceEnd
         workMenu.isVisible = work.isOwnedByMy
+        workMenu.setOnClickListener { anchor ->
+            PopupMenu(anchor.context, anchor).apply {
+                inflate(R.menu.post_item_menu)
+                setOnMenuItemClickListener { item ->
+                    when (item.itemId) {
+                        R.id.action_edit_post -> {
+                            onEditClick(work)
+                            true
+                        }
+
+                        R.id.action_delete_post -> {
+                            onDeleteClick(work)
+                            true
+                        }
+
+                        else -> false
+                    }
+                }
+                show()
+            }
+        }
         jobTitle.text = work.jobTitle
     }
 }

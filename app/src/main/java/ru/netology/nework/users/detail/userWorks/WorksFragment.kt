@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import ru.netology.nework.R
 import ru.netology.nework.posts.detail.PostDetailFragment
-import ru.netology.nework.posts.newP.NewPostFragment
+import ru.netology.nework.users.detail.userWorks.newW.NewWorkFragment
 
 class WorksFragment : Fragment(R.layout.fragment_works) {
     private lateinit var adapter: WorksAdapter
@@ -22,17 +22,19 @@ class WorksFragment : Fragment(R.layout.fragment_works) {
                 isOwnedByMy = true,
                 id = 1L,
                 companyName = "ООО «Ромашка»",
-                experienceStart = "01 мар 2023",
-                experienceEnd = "15 дек 2026",
-                jobTitle = "Android-разработчик"
+                experienceStart = "01 03 2023",
+                experienceEnd = "15 12 2026",
+                jobTitle = "Android-разработчик",
+                link = "https://example.com"
             ),
             WorkModel(
                 isOwnedByMy = false,
                 id = 2L,
                 companyName = "ООО «ТехноЛаб»",
-                experienceStart = "10 янв 2021",
-                experienceEnd = "28 фев 2023",
-                jobTitle = "Junior Android-разработчик"
+                experienceStart = "10 01 2021",
+                experienceEnd = "28 02 2023",
+                jobTitle = "Junior Android-разработчик",
+                link = "https://example.com"
             )
         )
     }
@@ -52,6 +54,23 @@ class WorksFragment : Fragment(R.layout.fragment_works) {
                     .replace(R.id.container, fragment)
                     .addToBackStack(null)
                     .commit()
+            },
+            onEditClick = { work ->
+                val fragment = NewWorkFragment().apply {
+                    arguments = Bundle().apply {
+                        putSerializable(WorkModel::WORK.get(), work)
+                    }
+                }
+                requireActivity().supportFragmentManager.beginTransaction()
+                    .replace(R.id.container, fragment)
+                    .addToBackStack(null)
+                    .commit()
+            },
+            onDeleteClick = { work ->
+                postsList = postsList.filterNot { currentWork ->
+                    currentWork.id == work.id
+                }
+                adapter.submitList(postsList)
             }
         )
         works.layoutManager = LinearLayoutManager(requireContext())
@@ -59,7 +78,7 @@ class WorksFragment : Fragment(R.layout.fragment_works) {
         addWork.setOnClickListener {
             if (isAuthorized) {
                 requireActivity().supportFragmentManager.beginTransaction()
-                    .replace(R.id.container, NewPostFragment())
+                    .replace(R.id.container, NewWorkFragment())
                     .addToBackStack(null)
                     .commit()
             } else {

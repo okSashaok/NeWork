@@ -8,7 +8,8 @@ data class WorkModel(
     val companyName: String,
     val experienceStart: String,
     val experienceEnd: String,
-    val jobTitle: String
+    val jobTitle: String,
+    val link: String
 ) : Serializable {
     companion object {
         const val WORK = "work"

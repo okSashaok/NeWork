@@ -115,7 +115,7 @@ class NewEventFragment : Fragment(R.layout.fragment_new_event) {
             }
         }
         buttonDate.setOnClickListener {
-            dateTimeController.setOnClickListener(buttonDate.text.toString()) { formatted ->
+            dateTimeController.setDateTime(buttonDate.text.toString()) { formatted ->
                 buttonDate.text = formatted
             }
         }
