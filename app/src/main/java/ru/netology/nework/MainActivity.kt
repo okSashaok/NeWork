@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
@@ -87,8 +88,9 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             openFragment(PostsFragment())
         }
-
+        val main = findViewById<ConstraintLayout>(R.id.main)
         val appBar = findViewById<MaterialToolbar>(R.id.appBar)
+        val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         appBar.setOnMenuItemClickListener { menuItem ->
             val fragment = when (menuItem.itemId) {
                 R.id.action_sign_in -> SingInFragment()
@@ -107,8 +109,8 @@ class MainActivity : AppCompatActivity() {
             addFragment(fragment)
             true
         }
-        val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         bottomNavigation.setOnItemSelectedListener { menuItem ->
+            bottomNavigation.isClickable = false
             val fragment = when (menuItem.itemId) {
                 R.id.navigation_posts -> PostsFragment()
                 R.id.navigation_events -> EventsFragment()
@@ -117,6 +119,7 @@ class MainActivity : AppCompatActivity() {
             }
             restorationActivityAppBarItem()
             openFragment(fragment)
+            bottomNavigation.isClickable = true
             true
         }
         bottomNavigation.setOnItemReselectedListener { menuItem ->

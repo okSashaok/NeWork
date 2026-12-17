@@ -86,12 +86,12 @@
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/newEventButtonDate"
+                        android:id="@+id/newEventButtonDateTime"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Выбрать дату" />
+                        android:text="Выбрать дату и время" />
 
                     <TextView
                         android:id="@+id/labelEventType"

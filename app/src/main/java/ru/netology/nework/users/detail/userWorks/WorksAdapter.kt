@@ -5,7 +5,6 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import ru.netology.nework.R
-import ru.netology.nework.posts.PostModel
 
 class WorkDiffCallback : DiffUtil.ItemCallback<WorkModel>() {
     override fun areContentsTheSame(oldItem: WorkModel, newItem: WorkModel): Boolean {

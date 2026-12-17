@@ -1,8 +1,10 @@
 package ru.netology.nework.users.detail.userWorks.newW
 
+import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import androidx.core.graphics.toColorInt
 import androidx.fragment.app.Fragment
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
@@ -41,13 +43,28 @@ class NewWorkFragment : Fragment(R.layout.fragment_new_work) {
         }
         val dateTimeController = DateTimeController(parentFragmentManager)
         buttonDates.setOnClickListener {
-            if(work == null){
-                dateTimeController.setDateDate("",""){ formatted1, formatted2 ->
-                    buttonDates.setText(formatted1 + " — " + formatted2)
+            buttonDates.isClickable = false
+            val defaultColor = buttonDates.backgroundTintList
+            val color = "#CF0000"
+            buttonDates.backgroundTintList = ColorStateList.valueOf(color.toColorInt())
+            if (work == null) {
+                dateTimeController.setDateDate("", "") { formatted1, formatted2 ->
+                    if (formatted1 != null) {
+                        buttonDates.setText(formatted1 + " — " + formatted2)
+                    }
+                    buttonDates.backgroundTintList = defaultColor
+                    buttonDates.isClickable = true
                 }
-            }else{
-                dateTimeController.setDateDate(work.experienceStart, work.experienceEnd){ formatted1, formatted2 ->
-                    buttonDates.setText(formatted1 + " — " + formatted2)
+            } else {
+                dateTimeController.setDateDate(
+                    work.experienceStart,
+                    work.experienceEnd
+                ) { formatted1, formatted2 ->
+                    if (formatted1 != null) {
+                        buttonDates.setText(formatted1 + " — " + formatted2)
+                    }
+                    buttonDates.backgroundTintList = defaultColor
+                    buttonDates.isClickable = true
                 }
             }
         }

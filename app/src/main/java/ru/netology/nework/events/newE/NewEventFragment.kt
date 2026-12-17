@@ -63,7 +63,7 @@ class NewEventFragment : Fragment(R.layout.fragment_new_event) {
         val appBar = view.findViewById<MaterialToolbar>(R.id.newEventAppBar)
         val buttonSave = view.findViewById<MaterialButton>(R.id.newEventButtonSave)
         val lastWorkplace = view.findViewById<TextInputEditText>(R.id.newEventLastWorkplace)
-        val buttonDate = view.findViewById<MaterialButton>(R.id.newEventButtonDate)
+        val buttonDateTime = view.findViewById<MaterialButton>(R.id.newEventButtonDateTime)
         val typeRadioGroup = view.findViewById<RadioGroup>(R.id.newEventTypeRadioGroup)
         val content = view.findViewById<TextInputEditText>(R.id.newEventContent)
         val link = view.findViewById<TextInputEditText>(R.id.newEventLink)
@@ -87,7 +87,7 @@ class NewEventFragment : Fragment(R.layout.fragment_new_event) {
         } else {
             appBar.title = "Редактировать событие"
             lastWorkplace.setText(event.lastWorkplace)
-            buttonDate.text = event.eventTime
+            buttonDateTime.text = event.eventTime
             typeRadioGroup.let { group ->
                 val result = when (event.eventType) {
                     EventType.OFFLINE -> R.id.buttonEventOffline
@@ -114,9 +114,16 @@ class NewEventFragment : Fragment(R.layout.fragment_new_event) {
                 buttonVideo.iconTint = ColorStateList.valueOf(colorAdd.toColorInt())
             }
         }
-        buttonDate.setOnClickListener {
-            dateTimeController.setDateTime(buttonDate.text.toString()) { formatted ->
-                buttonDate.text = formatted
+        buttonDateTime.setOnClickListener {
+            buttonDateTime.isClickable = false
+            val defaultColor = buttonDateTime.backgroundTintList
+            buttonDateTime.backgroundTintList = ColorStateList.valueOf(colorDelete.toColorInt())
+            dateTimeController.setDateTime(buttonDateTime.text.toString()) { formatted ->
+                if (formatted != null) {
+                    buttonDateTime.text = formatted
+                }
+                buttonDateTime.backgroundTintList = defaultColor
+                buttonDateTime.isClickable = true
             }
         }
         buttonPhoto.setOnClickListener {

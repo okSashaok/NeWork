@@ -24,7 +24,7 @@ class DateTimeController(
 
     private fun processingTimePicker(
         calendar: Calendar,
-        onDateTimeSelected: (formatted: String) -> Unit
+        onDateTimeSelected: (formatted: String?) -> Unit
     ) {
         timePicker = MaterialTimePicker.Builder()
             .setTimeFormat(TimeFormat.CLOCK_24H)
@@ -47,13 +47,19 @@ class DateTimeController(
                         .format(Date(newCalendar.timeInMillis))
                 )
             }
+            timePicker.addOnNegativeButtonClickListener {
+                onDateTimeSelected(null)
+            }
+            timePicker.addOnCancelListener {
+                onDateTimeSelected(null)
+            }
             timePicker.show(fragment, "event_time_picker")
         }
     }
 
     private fun processingDatePicker(
         calendar: Calendar,
-        onDateTimeSelected: (formatted: String) -> Unit
+        onDateTimeSelected: (formatted: String?) -> Unit
     ) {
         datePicker = MaterialDatePicker.Builder.datePicker()
             .setSelection(calendar.timeInMillis)
@@ -74,6 +80,12 @@ class DateTimeController(
                 }
                 processingTimePicker(newCalendar, onDateTimeSelected)
             }
+            datePicker.addOnNegativeButtonClickListener {
+                onDateTimeSelected(null)
+            }
+            datePicker.addOnCancelListener {
+                onDateTimeSelected(null)
+            }
             datePicker.show(fragment, "event_date_picker")
         }
     }
@@ -90,7 +102,7 @@ class DateTimeController(
         }
     }
 
-    fun setDateTime(dateTimeString: String, onDateTimeSelected: (formatted: String) -> Unit) {
+    fun setDateTime(dateTimeString: String, onDateTimeSelected: (formatted: String?) -> Unit) {
         val calendar = try {
             val formatter = DateTimeFormatter.ofPattern(dateTimeSample, Locale.getDefault())
             Calendar.getInstance().apply {
@@ -106,7 +118,7 @@ class DateTimeController(
     fun setDateDate(
         date1String: String,
         date2String: String,
-        onDateDateTimeSelected: (date1: String, date2: String) -> Unit
+        onDateDateTimeSelected: (date1: String?, date2: String?) -> Unit
     ) {
         val dateSample = "dd MM yyyy"
         val calendar1 = getDate(dateSample, date1String)
@@ -121,6 +133,12 @@ class DateTimeController(
                     formatter.format(Date(millisPair.first)),
                     formatter.format(Date(millisPair.second))
                 )
+            }
+            dateRangePicker.addOnNegativeButtonClickListener {
+                onDateDateTimeSelected(null, null)
+            }
+            dateRangePicker.addOnCancelListener {
+                onDateDateTimeSelected(null, null)
             }
             dateRangePicker.show(fragment, "event_date_range_picker")
         }
