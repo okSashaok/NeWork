@@ -62,7 +62,7 @@ class SingUpFragment : Fragment(R.layout.fragment_sing_up) {
                     val resolver = requireContext().contentResolver
                     val mimeType = resolver.getType(uri)?.lowercase()
                     if (mimeType != "image/jpeg" && mimeType != "image/png") {
-                        avatarError.text = "Выберите изображение в формате JPEG или PNG"
+                        avatarError.text = getString(R.string.select_jpeg_png)
                         return@apply
                     }
                     val options = BitmapFactory.Options().apply {
@@ -71,12 +71,12 @@ class SingUpFragment : Fragment(R.layout.fragment_sing_up) {
                     val decoded = resolver.openInputStream(uri)?.use { stream ->
                         BitmapFactory.decodeStream(stream, null, options)
                     }
-                    if(decoded != null){
-                        avatarError.text = "Не удалось открыть файл"
+                    if (decoded != null) {
+                        avatarError.text = getString(R.string.failed_to_open_file)
                         return@apply
                     }
                     if (options.outWidth > 2048 || options.outHeight > 2048) {
-                        avatarError.text = "Размер изображения превышает 2048×2048"
+                        avatarError.text = getString(R.string.the_image_size_exceeds)
                         return@apply
                     }
                     avatarError.text = null
@@ -92,17 +92,17 @@ class SingUpFragment : Fragment(R.layout.fragment_sing_up) {
         buttonSignUp.setOnClickListener {
             buttonSignUp.isClickable = false
             var singUn = true
-            if (inputError(layoutLogin, login, "Введите логин!")) {
+            if (inputError(layoutLogin, login, getString(R.string.enter_your_login))) {
                 singUn = false
             }
-            if (inputError(layoutName, name, "Введите имя!")) {
+            if (inputError(layoutName, name, getString(R.string.enter_your_name))) {
                 singUn = false
             }
-            if (inputError(layoutPassword, password, "Введите пароль!")) {
+            if (inputError(layoutPassword, password, getString(R.string.enter_your_password))) {
                 singUn = false
             }
             if (password.text?.toString() != repeatPassword.text?.toString()) {
-                layoutRepeatPassword.error = "Пароли не совпадают!"
+                layoutRepeatPassword.error = getString(R.string.passwords_do_not_match)
                 singUn = false
             } else {
                 layoutRepeatPassword.error = null

@@ -77,7 +77,7 @@ class NewEventFragment : Fragment(R.layout.fragment_new_event) {
         }
         val dateTimeController = DateTimeController(parentFragmentManager)
         if (event == null) {
-            appBar.title = "Новое событие"
+            appBar.title = getString(R.string.new_event)
             buttonPhoto.setIconResource(R.drawable.add_24dp)
             buttonPhoto.iconTint = ColorStateList.valueOf(colorAdd.toColorInt())
             buttonAudio.setIconResource(R.drawable.add_24dp)
@@ -85,7 +85,7 @@ class NewEventFragment : Fragment(R.layout.fragment_new_event) {
             buttonVideo.setIconResource(R.drawable.add_24dp)
             buttonVideo.iconTint = ColorStateList.valueOf(colorAdd.toColorInt())
         } else {
-            appBar.title = "Редактировать событие"
+            appBar.title = getString(R.string.edit_event)
             lastWorkplace.setText(event.lastWorkplace)
             buttonDateTime.text = event.eventTime
             typeRadioGroup.let { group ->

@@ -87,6 +87,13 @@ class YandexMapController(
             Manifest.permission.ACCESS_FINE_LOCATION
         )
     }
+    fun fixedCard(){
+        val map = mapView.mapWindow.map
+        map.isScrollGesturesEnabled = false
+        map.isZoomGesturesEnabled = false
+        map.isTiltGesturesEnabled = false
+        map.isRotateGesturesEnabled = false
+    }
 
     fun showPoint(mapCoordinates: MapCoordinates?) {
         mapCoordinates ?: return

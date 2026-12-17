@@ -14,7 +14,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:title="Упомянутые пользователи">
+        app:title="@string/mentioned_users">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/selectUsersButton"
@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end|center_vertical"
             android:layout_marginEnd="8dp"
-            android:text="Готово" />
+            android:text="@string/save" />
 
     </com.google.android.material.appbar.MaterialToolbar>
 

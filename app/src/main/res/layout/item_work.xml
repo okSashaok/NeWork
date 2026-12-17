@@ -23,7 +23,7 @@
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/workMenu"
-            tools:text="ООО «Ромашка»" />
+            tools:text="@string/company_name" />
 
         <TextView
             android:id="@+id/workExperience"
@@ -37,7 +37,7 @@
             app:layout_constraintEnd_toStartOf="@id/workMenu"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/workCompanyName"
-            tools:text="01 мар 2023 — 15 дек 2026" />
+            tools:text="01 03 2023 — 15 12 2026" />
 
         <ImageButton
             android:id="@+id/workMenu"
@@ -61,7 +61,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/workExperience"
             app:layout_constraintEnd_toEndOf="parent"
-            tools:text="Android-разработчик" />
+            tools:text="@string/job_title" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

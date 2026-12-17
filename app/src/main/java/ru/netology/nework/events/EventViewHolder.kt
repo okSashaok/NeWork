@@ -40,8 +40,8 @@ class EventViewHolder(
         publicationTime.text = event.publicationTime
         eventTime.text = event.eventTime
         eventType.text = when(event.eventType){
-            EventType.OFFLINE -> "офлайн"
-            EventType.ONLINE -> "онлайн"
+            EventType.OFFLINE -> itemView.resources.getString(R.string.offline)
+            EventType.ONLINE -> itemView.resources.getString(R.string.online)
         }
         content.text = event.content
         avatar.setImageURI(event.authorAvatar.toUri())

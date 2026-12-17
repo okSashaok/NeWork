@@ -16,7 +16,7 @@
             android:id="@+id/avatarPOST"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:contentDescription="Аватар автора"
+            android:contentDescription="@string/avatar"
             android:scaleType="centerCrop"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -34,7 +34,7 @@
             app:layout_constraintEnd_toStartOf="@id/postMenu"
             app:layout_constraintStart_toEndOf="@id/avatarPOST"
             app:layout_constraintTop_toTopOf="@id/avatarPOST"
-            tools:text="Имя автора" />
+            tools:text="@string/author_name" />
 
         <TextView
             android:id="@+id/publicationTimePOST"
@@ -53,7 +53,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Меню поста"
+            android:contentDescription="@string/post_menu"
             android:src="@android:drawable/ic_menu_more"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -67,7 +67,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/avatarPOST"
-            tools:text="Текст поста" />
+            tools:text="@string/post_text" />
 
         <TextView
             android:id="@+id/linkPOST"
@@ -90,7 +90,7 @@
             android:layout_width="0dp"
             android:layout_height="200dp"
             android:layout_marginTop="10dp"
-            android:contentDescription="Вложение поста"
+            android:contentDescription="@string/post_attachment"
             android:scaleType="centerCrop"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"

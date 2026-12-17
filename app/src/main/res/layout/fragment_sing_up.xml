@@ -34,7 +34,7 @@
                 android:id="@+id/tvSignUpTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Регистрация"
+                android:text="@string/registration"
                 android:textAppearance="?attr/textAppearanceHeadlineMedium"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toTopOf="@id/avatarContainer"
@@ -57,7 +57,7 @@
                     android:id="@+id/singUpAvatar"
                     android:layout_width="96dp"
                     android:layout_height="96dp"
-                    android:contentDescription="Аватар пользователя"
+                    android:contentDescription="@string/avatar"
                     android:scaleType="centerCrop"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -70,7 +70,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
-                    android:text="Выбрать аватар"
+                    android:text="@string/choose_an_avatar"
                     app:layout_constraintStart_toEndOf="@id/singUpAvatar"
                     app:layout_constraintTop_toTopOf="@id/singUpAvatar" />
 
@@ -79,7 +79,7 @@
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Удалить"
+                    android:text="@string/delete"
                     android:visibility="gone"
                     app:layout_constraintStart_toStartOf="@id/singUpButtonPickAvatar"
                     app:layout_constraintTop_toBottomOf="@id/singUpButtonPickAvatar"
@@ -90,7 +90,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="JPEG или PNG до 2048×2048 px"
+                    android:text="@string/jpeg_png_px"
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="?attr/colorError"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -104,7 +104,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="Логин"
+                android:hint="@string/login"
                 app:errorEnabled="true"
                 app:errorIconDrawable="@null"
                 app:layout_constraintBottom_toTopOf="@id/singUpLayoutName"
@@ -119,7 +119,7 @@
                     android:imeOptions="actionNext"
                     android:inputType="text"
                     android:maxLines="1"
-                    tools:text="user_login" />
+                    tools:text="@string/user_login" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -127,7 +127,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:hint="Имя"
+                android:hint="@string/name"
                 app:errorEnabled="true"
                 app:errorIconDrawable="@null"
                 app:layout_constraintBottom_toTopOf="@id/singUpLayoutPassword"
@@ -142,7 +142,7 @@
                     android:imeOptions="actionNext"
                     android:inputType="textPersonName"
                     android:maxLines="1"
-                    tools:text="Иван" />
+                    tools:text="@string/ivan" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -150,7 +150,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:hint="Пароль"
+                android:hint="@string/password"
                 app:endIconMode="password_toggle"
                 app:errorEnabled="true"
                 app:errorIconDrawable="@null"
@@ -174,7 +174,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:hint="Повтор пароля"
+                android:hint="@string/repeat_password"
                 app:endIconMode="password_toggle"
                 app:errorEnabled="true"
                 app:errorIconDrawable="@null"
@@ -198,7 +198,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Зарегистрироваться"
+                android:text="@string/register"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

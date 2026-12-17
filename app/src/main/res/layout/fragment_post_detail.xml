@@ -15,7 +15,7 @@
             android:id="@+id/detailPostAuthorAvatar"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:contentDescription="Аватар автора"
+            android:contentDescription="@string/avatar"
             android:scaleType="centerCrop"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -31,7 +31,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/detailPostAuthorAvatar"
             app:layout_constraintTop_toTopOf="@id/detailPostAuthorAvatar"
-            tools:text="Имя автора" />
+            tools:text="@string/author_name" />
 
         <TextView
             android:id="@+id/detailPostPublishedTime"
@@ -54,7 +54,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/detailPostAuthorAvatar"
-            tools:text="Место работы: ООО Пример" />
+            tools:text="@string/place_of_work" />
 
         <TextView
             android:id="@+id/detailPostContent"
@@ -65,7 +65,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/detailPostLastWorkplace"
-            tools:text="Полный текст поста" />
+            tools:text="@string/full_text_post" />
 
         <TextView
             android:id="@+id/detailPostLink"
@@ -86,7 +86,7 @@
             android:layout_width="0dp"
             android:layout_height="220dp"
             android:layout_marginTop="12dp"
-            android:contentDescription="Вложение поста"
+            android:contentDescription="@string/post_attachment"
             android:scaleType="centerCrop"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
@@ -111,7 +111,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Упомянутые пользователи"
+            android:text="@string/mentioned_users"
             android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"

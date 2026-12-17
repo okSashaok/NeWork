@@ -50,8 +50,8 @@ class EventDetailFragment : Fragment(R.layout.fragment_event_detail) {
         eventTime.text = event.eventTime
         eventType.let { type ->
             val result = when(event.eventType){
-                EventType.OFFLINE -> "офлайн"
-                EventType.ONLINE -> "онлайн"
+                EventType.OFFLINE -> getString(R.string.offline)
+                EventType.ONLINE -> getString(R.string.online)
             }
             type.text = result
         }
@@ -65,7 +65,10 @@ class EventDetailFragment : Fragment(R.layout.fragment_event_detail) {
         listParticipants.text = event.listParticipants.toString()
         mapContainer.isVisible = event.mapCoordinates != null
         mapController = YandexMapController(mapView, requireContext())
-        mapController?.showPoint(event.mapCoordinates)
+        mapController?.let { mapController ->
+            mapController.fixedCard()
+            mapController.showPoint(event.mapCoordinates)
+        }
     }
 
     override fun onStart() {

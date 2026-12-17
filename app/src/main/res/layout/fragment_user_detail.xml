@@ -35,7 +35,7 @@
                     android:id="@+id/detailUserAvatar"
                     android:layout_width="96dp"
                     android:layout_height="96dp"
-                    android:contentDescription="Фото пользователя"
+                    android:contentDescription="@string/avatar"
                     android:scaleType="centerCrop"
                     app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
                     app:strokeColor="?attr/colorOutlineVariant"
@@ -51,7 +51,7 @@
                     android:maxLines="1"
                     android:textAppearance="?attr/textAppearanceTitleLarge"
                     android:textColor="?attr/colorOnSurface"
-                    tools:text="Алексей Смирнов" />
+                    tools:text="@string/alexey_smirnov" />
 
                 <TextView
                     android:id="@+id/detailUserLogin"
@@ -71,7 +71,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
                 app:layout_collapseMode="pin"
-                app:title="Профиль" />
+                app:title="@string/profile" />
 
         </com.google.android.material.appbar.CollapsingToolbarLayout>
 
@@ -87,13 +87,13 @@
                 android:id="@+id/detailUserWall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Стена" />
+                android:text="@string/wall" />
 
             <com.google.android.material.tabs.TabItem
                 android:id="@+id/detailUserWorks"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Работы" />
+                android:text="@string/works" />
 
         </com.google.android.material.tabs.TabLayout>
 

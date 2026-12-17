@@ -13,7 +13,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:title="Новое событие">
+        tools:title="@string/new_event">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/newEventButtonSave"
@@ -22,7 +22,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end|center_vertical"
             android:layout_marginEnd="8dp"
-            android:text="Сохранить" />
+            android:text="@string/save" />
 
     </com.google.android.material.appbar.MaterialToolbar>
 
@@ -64,7 +64,7 @@
                         android:id="@+id/tvRequiredEventFieldsHeader"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Обязательные поля"
+                        android:text="@string/required_fields"
                         android:textAppearance="?attr/textAppearanceTitleSmall"
                         android:textColor="#0D47A1"
                         android:textStyle="bold" />
@@ -74,7 +74,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:hint="Место работы (по умолчанию «В поиске работы»)">
+                        android:hint="@string/place_of_work_defaults">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/newEventLastWorkplace"
@@ -82,7 +82,7 @@
                             android:layout_height="wrap_content"
                             android:inputType="textCapWords"
                             android:maxLines="1"
-                            tools:text="В поиске работы" />
+                            tools:text="@string/job_hunting" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.button.MaterialButton
@@ -91,14 +91,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Выбрать дату и время" />
+                        android:text="@string/select_date_and_time" />
 
                     <TextView
                         android:id="@+id/labelEventType"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Тип события"
+                        android:text="@string/event_type"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
                         android:textColor="#2D3748" />
 
@@ -115,14 +115,14 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:checked="true"
-                            android:text="Онлайн" />
+                            android:text="@string/online" />
 
                         <com.google.android.material.radiobutton.MaterialRadioButton
                             android:id="@+id/buttonEventOffline"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Офлайн" />
+                            android:text="@string/offline" />
                     </RadioGroup>
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -130,7 +130,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:hint="Текст / описание события">
+                        android:hint="@string/text_event_description">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/newEventContent"
@@ -139,7 +139,7 @@
                             android:gravity="top"
                             android:inputType="textMultiLine|textCapSentences"
                             android:minLines="4"
-                            tools:text="Подробности встречи и программа" />
+                            tools:text="@string/meeting_details_and_agenda" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                 </LinearLayout>
@@ -170,7 +170,7 @@
                         android:id="@+id/tvOptionalEventFieldsHeader"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Необязательные поля и вложения"
+                        android:text="@string/optional_fields_and_attachments"
                         android:textAppearance="?attr/textAppearanceTitleSmall"
                         android:textColor="#4A5568"
                         android:textStyle="bold" />
@@ -180,7 +180,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:hint="Ссылка">
+                        android:hint="@string/link">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/newEventLink"
@@ -196,7 +196,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:text="Вложения"
+                        android:text="@string/attachments"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
                         android:textColor="#2D3748" />
 
@@ -218,7 +218,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginEnd="8dp"
-                                android:text="Фото"
+                                android:text="@string/photo"
                                 tools:icon="@drawable/add_24dp"
                                 tools:iconTint="#00FF00" />
 
@@ -228,7 +228,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginEnd="8dp"
-                                android:text="Аудио"
+                                android:text="@string/audio"
                                 tools:icon="@drawable/add_24dp"
                                 tools:iconTint="#00FF00" />
 
@@ -237,7 +237,7 @@
                                 style="@style/Widget.Material3.Button.TonalButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Видео"
+                                android:text="@string/video"
                                 tools:icon="@drawable/add_24dp"
                                 tools:iconTint="#00FF00" />
                         </LinearLayout>
@@ -249,7 +249,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:text="Выбрать спикеров"
+                        android:text="@string/select_speakers"
                         app:icon="@android:drawable/ic_menu_add"
                         app:iconTint="#718096" />
 
@@ -259,7 +259,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:text="Выбрать локацию на карте"
+                        android:text="@string/select_location_map"
                         app:icon="@android:drawable/ic_menu_add"
                         app:iconTint="#718096" />
 

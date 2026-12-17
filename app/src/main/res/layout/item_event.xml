@@ -18,7 +18,7 @@
             android:id="@+id/avatarEVENT"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:contentDescription="Аватар автора события"
+            android:contentDescription="@string/avatar"
             android:scaleType="centerCrop"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -37,7 +37,7 @@
             app:layout_constraintEnd_toStartOf="@id/eventMenu"
             app:layout_constraintStart_toEndOf="@id/avatarEVENT"
             app:layout_constraintTop_toTopOf="@id/avatarEVENT"
-            tools:text="Имя автора" />
+            tools:text="@string/author_name" />
 
         <TextView
             android:id="@+id/publicationTimeEVENT"
@@ -51,14 +51,14 @@
             app:layout_constraintEnd_toStartOf="@id/eventMenu"
             app:layout_constraintStart_toEndOf="@id/avatarEVENT"
             app:layout_constraintTop_toBottomOf="@id/authorNameEVENT"
-            tools:text="Опубликовано: 09.12.2026 07:14" />
+            tools:text="09.12.2026 07:14" />
 
         <ImageButton
             android:id="@+id/eventMenu"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Меню события"
+            android:contentDescription="@string/event_menu"
             android:src="@android:drawable/ic_menu_more"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
@@ -89,7 +89,7 @@
             app:layout_constraintBottom_toBottomOf="@id/eventTimeEVENT"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/eventTimeEVENT"
-            tools:text="Онлайн" />
+            tools:text="@string/online" />
 
         <TextView
             android:id="@+id/contentEVENT"
@@ -100,7 +100,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/eventTimeEVENT"
-            tools:text="Приглашаем на встречу сообщества разработчиков. Обсудим архитектуру, UI и практику." />
+            tools:text="@string/event_text" />
 
         <TextView
             android:id="@+id/linkEVENT"
@@ -124,7 +124,7 @@
             android:layout_width="0dp"
             android:layout_height="200dp"
             android:layout_marginTop="10dp"
-            android:contentDescription="Вложение поста"
+            android:contentDescription="@string/event_embedding"
             android:scaleType="centerCrop"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"

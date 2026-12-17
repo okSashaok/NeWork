@@ -15,7 +15,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="?attr/colorSurface"
-            tools:title="Опыт работы">
+            tools:title="@string/experience">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/newWorkButtonSave"
@@ -24,7 +24,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginEnd="8dp"
-                android:text="Сохранить" />
+                android:text="@string/save" />
 
         </com.google.android.material.appbar.MaterialToolbar>
     </com.google.android.material.appbar.AppBarLayout>
@@ -46,7 +46,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:hint="Название места работы"
+                android:hint="@string/name_of_workplace"
                 app:endIconMode="clear_text">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -62,7 +62,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:hint="Должность"
+                android:hint="@string/job_title"
                 app:endIconMode="clear_text">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -78,9 +78,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:hint="Сайт компании (например, https://example.com)"
-                app:endIconMode="clear_text"
-                app:prefixText="URL: ">
+                android:hint="@string/company_website"
+                app:endIconMode="clear_text">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/newWorkCompanyWebsite"
@@ -95,7 +94,7 @@
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Выбрать временной промежуток" />
+                android:text="@string/select_a_time_period" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

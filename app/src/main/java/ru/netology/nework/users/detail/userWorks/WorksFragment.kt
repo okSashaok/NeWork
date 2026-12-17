@@ -84,7 +84,7 @@ class WorksFragment : Fragment(R.layout.fragment_works) {
             } else {
                 Toast.makeText(
                     requireContext(),
-                    "Требуется вход/регистрация",
+                    getString(R.string.login_registration_required),
                     Toast.LENGTH_SHORT
                 ).show()
             }

@@ -51,7 +51,10 @@ class PostDetailFragment : Fragment(R.layout.fragment_post_detail) {
         mentionedUsers.text = post.mentionedUsers.toString()
         mapContainer.isVisible = post.mapCoordinates != null
         mapController = YandexMapController(mapView, requireContext())
-        mapController?.showPoint(post.mapCoordinates)
+        mapController?.let { mapController ->
+            mapController.fixedCard()
+            mapController.showPoint(post.mapCoordinates)
+        }
     }
 
     override fun onStart() {

@@ -71,7 +71,7 @@ class NewPostFragment : Fragment(R.layout.fragment_new_post) {
             parentFragmentManager.popBackStack()
         }
         if (post == null) {
-            appBar.title = "Новый пост"
+            appBar.title = getString(R.string.new_post)
             buttonPhoto.setIconResource(R.drawable.add_24dp)
             buttonPhoto.iconTint = ColorStateList.valueOf(colorAdd.toColorInt())
             buttonAudio.setIconResource(R.drawable.add_24dp)
@@ -79,7 +79,7 @@ class NewPostFragment : Fragment(R.layout.fragment_new_post) {
             buttonVideo.setIconResource(R.drawable.add_24dp)
             buttonVideo.iconTint = ColorStateList.valueOf(colorAdd.toColorInt())
         } else {
-            appBar.title = "Редактировать пост"
+            appBar.title = getString(R.string.edit_post)
             lastWorkplace.setText(post.lastWorkplace)
             content.setText(post.content)
             link.setText(post.link)

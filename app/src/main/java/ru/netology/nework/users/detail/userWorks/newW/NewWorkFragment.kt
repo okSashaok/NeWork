@@ -33,9 +33,9 @@ class NewWorkFragment : Fragment(R.layout.fragment_new_work) {
             parentFragmentManager.popBackStack()
         }
         if (work == null) {
-            appBar.title = "Новый пост"
+            appBar.title = getString(R.string.new_work)
         } else {
-            appBar.title = "Редактировать пост"
+            appBar.title = getString(R.string.edit_the_work)
             companyName.setText(work.companyName)
             jobTitle.setText(work.jobTitle)
             companyWebsite.setText(work.link)
