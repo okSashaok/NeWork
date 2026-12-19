@@ -178,4 +178,14 @@ class NewPostFragment : Fragment(R.layout.fragment_new_post) {
             MainActivity.addFragment(fragment, requireContext())
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        MainActivity.statusAppBar(false, requireContext())
+    }
+
+    override fun onPause() {
+        super.onPause()
+        MainActivity.statusAppBar(true, requireContext())
+    }
 }

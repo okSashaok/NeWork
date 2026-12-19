@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.tabs.TabLayout
+import ru.netology.nework.MainActivity
 import ru.netology.nework.R
 import ru.netology.nework.posts.PostsFragment
 import ru.netology.nework.users.UserModel
@@ -80,5 +81,15 @@ class UserDetailFragment : Fragment(R.layout.fragment_user_detail) {
                 .replace(R.id.detailUserContainer, fragment)
                 .commit()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        MainActivity.statusAppBar(false, requireContext())
+    }
+
+    override fun onPause() {
+        super.onPause()
+        MainActivity.statusAppBar(true, requireContext())
     }
 }

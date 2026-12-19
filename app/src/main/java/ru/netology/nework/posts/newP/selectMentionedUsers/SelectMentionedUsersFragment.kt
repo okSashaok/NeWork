@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
+import ru.netology.nework.MainActivity
 import ru.netology.nework.R
 
 class SelectMentionedUsersFragment : Fragment(R.layout.fragment_select_mentioned_users){
@@ -59,5 +60,15 @@ class SelectMentionedUsersFragment : Fragment(R.layout.fragment_select_mentioned
             selectMentionedUsersList = testMentionedUsers()
         }
         adapter.submitList(selectMentionedUsersList)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        MainActivity.statusAppBar(false, requireContext())
+    }
+
+    override fun onPause() {
+        super.onPause()
+        MainActivity.statusAppBar(true, requireContext())
     }
 }

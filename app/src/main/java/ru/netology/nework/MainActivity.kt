@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentManager
@@ -24,6 +25,11 @@ import ru.netology.nework.users.detail.UserDetailFragment
 class MainActivity : AppCompatActivity() {
     var appBarItem: MenuItem? = null
     companion object{
+        fun statusAppBar(isVisible: Boolean, requireContext: Context){
+            val activity = requireContext as FragmentActivity
+            val appBar = activity.findViewById<MaterialToolbar>(R.id.appBar)
+            appBar.isVisible = isVisible
+        }
         fun addFragment(fragment: Fragment, requireContext: Context){
             val activity = requireContext as FragmentActivity
             activity.supportFragmentManager.beginTransaction()

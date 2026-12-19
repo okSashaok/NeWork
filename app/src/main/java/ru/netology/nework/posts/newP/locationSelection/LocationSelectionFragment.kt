@@ -7,6 +7,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import com.google.android.material.button.MaterialButton
 import com.yandex.mapkit.mapview.MapView
+import ru.netology.nework.MainActivity
 import ru.netology.nework.R
 import ru.netology.nework.controller.YandexMapController
 import ru.netology.nework.general.MapCoordinates
@@ -51,5 +52,15 @@ class LocationSelectionFragment : Fragment(R.layout.fragment_location_selection)
                 mapController.showPoint(coordinates)
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        MainActivity.statusAppBar(false, requireContext())
+    }
+
+    override fun onPause() {
+        super.onPause()
+        MainActivity.statusAppBar(true, requireContext())
     }
 }
